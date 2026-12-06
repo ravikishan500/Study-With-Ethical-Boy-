@@ -1,0 +1,750 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World of Ethical Boy</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Arial,sans-serif;
+background:#05051c;
+color:white;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+#stars{
+position:fixed;
+inset:0;
+z-index:0;
+pointer-events:none;
+overflow:hidden;
+}
+
+.star{
+position:absolute;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:.2;transform:scale(.7)}
+to{opacity:1;transform:scale(1.5)}
+}
+
+.shooting{
+position:absolute;
+width:120px;
+height:2px;
+background:linear-gradient(90deg,white,transparent);
+transform:rotate(-35deg);
+animation:shoot 3s linear infinite;
+opacity:0;
+}
+
+@keyframes shoot{
+0%{transform:translate(0,0) rotate(-35deg);opacity:0}
+10%{opacity:1}
+100%{transform:translate(-450px,450px) rotate(-35deg);opacity:0}
+}
+
+.screen{
+position:relative;
+z-index:1;
+min-height:100vh;
+display:none;
+padding:25px 15px;
+}
+
+#welcome,#keyPage{
+align-items:center;
+justify-content:center;
+}
+
+.welcome-card,.key-card{
+width:100%;
+max-width:440px;
+padding:35px 22px;
+text-align:center;
+border:1px solid #9c5cff;
+border-radius:25px;
+background:linear-gradient(145deg,#171047,#29105a,#101c50);
+box-shadow:0 0 30px #863bff;
+}
+
+.logo{
+width:95px;
+height:95px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid white;
+box-shadow:0 0 20px cyan;
+margin-bottom:18px;
+}
+
+h1{
+font-size:25px;
+color:white;
+text-shadow:0 0 15px cyan;
+margin-bottom:18px;
+}
+
+.motivation{
+color:#d9e8ff;
+line-height:1.8;
+font-size:14px;
+margin:20px 0 25px;
+}
+
+.btn{
+border:none;
+padding:14px 22px;
+border-radius:30px;
+font-size:15px;
+font-weight:bold;
+color:white;
+background:linear-gradient(90deg,#7b2cff,#00bfff);
+box-shadow:0 0 18px #704aff;
+cursor:pointer;
+margin:7px;
+}
+
+.footer{
+margin-top:25px;
+color:#bcbcff;
+font-size:12px;
+}
+
+/* KEY PAGE */
+
+.key-card h2{
+color:#54eaff;
+margin-bottom:12px;
+font-size:23px;
+}
+
+.key-card p{
+color:#d4d9ff;
+font-size:13px;
+line-height:1.7;
+margin-bottom:15px;
+}
+
+.key-input{
+width:100%;
+padding:15px;
+border:2px solid #825aff;
+border-radius:12px;
+background:#090b2b;
+color:white;
+font-size:16px;
+text-align:center;
+outline:none;
+margin:12px 0;
+}
+
+.key-input:focus{
+border-color:#00eaff;
+box-shadow:0 0 15px #00cfff;
+}
+
+.action-btn{
+display:block;
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+margin:11px 0;
+color:white;
+font-weight:bold;
+font-size:14px;
+text-decoration:none;
+background:linear-gradient(90deg,#7b2cff,#008fff);
+cursor:pointer;
+}
+
+.verify-btn{
+background:linear-gradient(90deg,#00a85a,#00d49b);
+}
+
+.channel-row{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:7px;
+margin-top:17px;
+}
+
+.channel-btn{
+padding:12px 3px;
+border-radius:10px;
+text-decoration:none;
+color:white;
+font-size:11px;
+font-weight:bold;
+background:linear-gradient(145deg,#5632cf,#087bd5);
+border:1px solid #9c8aff;
+overflow-wrap:anywhere;
+}
+
+#message{
+font-size:13px;
+margin-top:12px;
+min-height:20px;
+}
+
+/* DASHBOARD */
+
+#dashboard{
+padding:20px 15px 40px;
+}
+
+.header{
+text-align:center;
+padding:20px 10px;
+border-radius:20px;
+background:linear-gradient(135deg,#171047,#302078);
+border:1px solid #895aff;
+box-shadow:0 0 20px #653dff;
+margin-bottom:25px;
+}
+
+.header p{
+color:#c9c5ff;
+font-size:13px;
+}
+
+.section-title{
+text-align:center;
+font-size:20px;
+color:#54eaff;
+margin:25px 0 18px;
+}
+
+.app-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:15px;
+max-width:700px;
+margin:auto;
+}
+
+.app-card{
+min-width:0;
+min-height:145px;
+padding:18px 8px;
+border-radius:18px;
+text-align:center;
+border:2px solid #ffffff80;
+color:white;
+cursor:pointer;
+position:relative;
+overflow:hidden;
+text-decoration:none;
+animation:floatApp 3s ease-in-out infinite,glowApp 3s ease-in-out infinite alternate;
+transition:.3s;
+}
+
+.app-card:nth-child(6n+1){background:linear-gradient(135deg,#ff1744,#ff9100)}
+.app-card:nth-child(6n+2){background:linear-gradient(135deg,#0066ff,#00d9ff)}
+.app-card:nth-child(6n+3){background:linear-gradient(135deg,#00a86b,#aaff00)}
+.app-card:nth-child(6n+4){background:linear-gradient(135deg,#8e2de2,#ff00cc)}
+.app-card:nth-child(6n+5){background:linear-gradient(135deg,#ff6600,#ffcc00)}
+.app-card:nth-child(6n+6){background:linear-gradient(135deg,#009688,#00e5ff)}
+
+@keyframes floatApp{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-5px)}
+}
+
+@keyframes glowApp{
+from{box-shadow:0 0 8px #ffffff55}
+to{box-shadow:0 0 22px #ffffffcc}
+}
+
+.app-card:active{
+transform:scale(.92);
+}
+
+.app-card img{
+width:65px;
+height:65px;
+object-fit:cover;
+border-radius:15px;
+margin-bottom:10px;
+border:2px solid white;
+box-shadow:0 0 15px #ffffff;
+}
+
+.app-card h3{
+font-size:14px;
+overflow-wrap:anywhere;
+text-shadow:0 2px 5px #000;
+}
+
+.app-card p{
+font-size:11px;
+color:white;
+margin-top:8px;
+font-weight:bold;
+text-shadow:0 2px 5px #000;
+}
+
+.lock-label{
+display:inline-block;
+font-size:10px;
+background:#0008;
+padding:4px 9px;
+border-radius:20px;
+margin-top:8px;
+}
+
+@media(max-width:350px){
+.app-grid{gap:9px}
+.app-card{padding:14px 5px}
+.channel-btn{font-size:10px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<!-- WELCOME PAGE -->
+
+<section id="welcome" class="screen">
+
+<div class="welcome-card">
+
+<img id="welcomeLogo" class="logo" alt="Logo">
+
+<h1>Welcome to World of Ethical Boy</h1>
+
+<div class="motivation">
+🚀 सपने बड़े रखो और मेहनत उससे भी बड़ी करो।<br><br>
+हर दिन कुछ नया सीखो, खुद को बेहतर बनाओ और अपनी एक अलग पहचान बनाओ।<br><br>
+🔥 Your Success, Your Journey!
+</div>
+
+<button class="btn" onclick="openDashboard()">
+Continue ➜
+</button>
+
+<div class="footer">
+✦ Made with ❤️ by Ethical Boy ✦
+</div>
+
+</div>
+</section>
+
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="screen">
+
+<div class="header">
+
+<img id="dashLogo" class="logo" alt="Logo">
+
+<h1>Welcome to World of Ethical Boy</h1>
+
+<p>✨ Your Digital Learning World ✨</p>
+
+</div>
+
+<h2 class="section-title">🚀 Explore Our Apps</h2>
+
+<div class="app-grid" id="appGrid"></div>
+
+<div class="footer" style="text-align:center">
+Made by Ethical Boy ❤️
+</div>
+
+</section>
+
+
+<!-- KEY VERIFICATION PAGE -->
+
+<section id="keyPage" class="screen">
+
+<div class="key-card">
+
+<img id="keyLogo" class="logo" alt="Logo">
+
+<h1>ETHICAL BOY</h1>
+
+<h2>🔐 Key Verification</h2>
+
+<p>
+अपनी Daily Access Key डालें और सभी Apps को Unlock करें।
+</p>
+
+<input
+type="text"
+id="userKey"
+class="key-input"
+placeholder="Enter Your Daily Key"
+autocomplete="off"
+>
+
+<button class="action-btn verify-btn" onclick="verifyKey()">
+🔓 Verify Key & Unlock All Apps
+</button>
+
+<a id="getKey" class="action-btn" target="_blank" rel="noopener noreferrer">
+🔑 Get Key
+</a>
+
+<a id="tutorialLink" class="action-btn" target="_blank" rel="noopener noreferrer">
+📖 How to Generate Key
+</a>
+
+<div class="channel-row">
+
+<a id="telegramLink" class="channel-btn" target="_blank" rel="noopener noreferrer">
+✈ Telegram
+</a>
+
+<a id="whatsappLink" class="channel-btn" target="_blank" rel="noopener noreferrer">
+💬 WhatsApp
+</a>
+
+<a id="youtubeLink" class="channel-btn" target="_blank" rel="noopener noreferrer">
+▶ YouTube
+</a>
+
+</div>
+
+<div id="message"></div>
+
+<div class="footer">
+Made with ❤️ by Ethical Boy
+</div>
+
+</div>
+</section>
+
+
+<script>
+
+/* =========================================
+   ADMIN SETTINGS
+   SABHI LINKS AUR DAILY KEY YAHAN BADLEIN
+========================================= */
+
+const SETTINGS = {
+
+  // DAILY KEY
+  dailyKey: "HITMANANNIVERSARY",
+
+  // LOGO LINK
+  logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSv0XEXmW2v1IrDbjrD-iP0dTd_Lk8oDY5qWg&s",
+
+  // GET KEY LINK
+  getKey: "https://arolinks.com/loGq",
+
+  // TUTORIAL LINK
+  tutorial: "https://youtube.com/shorts/kZaLfGId-eM?si=36-QSM672WrYDBIf",
+
+  // CHANNEL LINKS
+  telegram: "https://t.me/mod_by_ethicalboy_45",
+
+  whatsapp: "https://whatsapp.com/channel/0029VbDVFq12kNFigE8Mw40Q",
+
+  youtube: "https://youtube.com/@ethicalboy45?si=iZ_F-y923d89F9l4"
+
+};
+
+
+/* =========================================
+   20 APPS SETTINGS
+   NAME, LOGO AUR LINK YAHAN BADLEIN
+========================================= */
+
+const APPS = [
+{name:"Hindi Bhaskar",logo:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6EQAJxLK4xd-FiJGgNczDyA5HSwRop3oD2R0Fs62D6zAxvdUJtKNJKMs&s=10",link:"https://studyapkmod-appx.ai.studio/app/a631994f-eb28-4c7a-9c1b-a84acc67b63b"},
+{name:"Super Climax Academy",logo:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNLdMI958JwPvHIa1V64NeXGAjJn_eoY20NuJJZvS5dMH9UVRcgeMRnEFt&s=10",link:"https://studyapkmod-appx.ai.studio/app/740aa8f3-8211-453e-9f33-8032ba089053"},
+{name:"Exampur",logo:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShwn5WU6uUH6hw_7bWKaiGKrSQSO6uch4mkw&s",link:"https://studyapkmod-appx.ai.studio/app/ad6f6e2c-e932-4629-897d-ff272b9c7150"},
+{name:"RWA V5",logo:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqy0lfY85em3YQL2jXgxx1THWz0j2Cy_U7yA&s",link:"https://studyapkmod-appx.ai.studio/app/7f00053d-2728-4d82-9bcf-c46f6e6a2c77"},
+{name:"Samyak IAS",logo:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7QPNbbhn-8UCTHte6xwe1qSYZVa5Om8L64g&s",link:"https://studyapkmod-appx.ai.studio/app/2187976a-7c8e-4703-9e45-6d95d63667ab"},
+{name:"Agri Coaching",logo:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe4KZ6b6BOjp_00NL0iF-4QmnDiV2puu4GpQ&s",link:"https://studyapkmod-appx.ai.studio/app/633492ca-5de2-487d-9bcf-27f5004b6466"},
+{name:"Gyanoday Ke Guruji",logo:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScE4QJQstZXA4EJWHJ2VCY17PYP1RuBz4t8cKo0EBevEVHdnG4AA77zVQ&s=10",link:"https://studyapkmod-appx.ai.studio/app/927ae99f-6f61-4344-bf0d-d5c1fdeb8aa6"},
+{name:"Science Magnet 🧲",logo:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_m9i9X6XxvuQUq2aQA4ZeNUY7p47OBRtr7iVpRwX5kw&s",link:"https://studyapkmod-appx.ai.studio/app/8ba970f7-eaff-452d-a875-073a61622455"},
+{name:"Vidya Education",logo:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMZkI07ScUu-stDsI8Gk-Q0_75OAyMyNSWrx_IYB3Xysgevs3LDtNCXHc&s=10",link:"https://studyapkmod-appx.ai.studio/app/2891bad1-5532-44e8-8672-5f8afa87acd1"},
+{name:"App 10",logo:"https://placehold.co/100x100/292060/ffffff?text=10",link:"#"},
+{name:"App 11",logo:"https://placehold.co/100x100/292060/ffffff?text=11",link:"#"},
+{name:"App 12",logo:"https://placehold.co/100x100/292060/ffffff?text=12",link:"#"},
+{name:"App 13",logo:"https://placehold.co/100x100/292060/ffffff?text=13",link:"#"},
+{name:"App 14",logo:"https://placehold.co/100x100/292060/ffffff?text=14",link:"#"},
+{name:"App 15",logo:"https://placehold.co/100x100/292060/ffffff?text=15",link:"#"},
+{name:"App 16",logo:"https://placehold.co/100x100/292060/ffffff?text=16",link:"#"},
+{name:"App 17",logo:"https://placehold.co/100x100/292060/ffffff?text=17",link:"#"},
+{name:"App 18",logo:"https://placehold.co/100x100/292060/ffffff?text=18",link:"#"},
+{name:"App 19",logo:"https://placehold.co/100x100/292060/ffffff?text=19",link:"#"},
+{name:"App 20",logo:"https://placehold.co/100x100/292060/ffffff?text=20",link:"#"}
+
+];
+
+
+/* =========================================
+   ACCESS SYSTEM
+   24 HOURS LOCAL STORAGE
+========================================= */
+
+const STORAGE_KEY = "ethicalBoyAccessV3";
+const ACCESS_TIME = 24 * 60 * 60 * 1000;
+
+let selectedApp = null;
+
+function hasAccess(){
+
+try{
+
+const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+
+if(!saved) return false;
+
+// Daily key badalne par purana access invalid
+if(saved.key !== SETTINGS.dailyKey) return false;
+
+if(Date.now() >= saved.expiry){
+localStorage.removeItem(STORAGE_KEY);
+return false;
+}
+
+return true;
+
+}catch(e){
+
+localStorage.removeItem(STORAGE_KEY);
+return false;
+
+}
+
+}
+
+
+/* =========================================
+   PAGE NAVIGATION
+========================================= */
+
+function showPage(id){
+
+document.querySelectorAll(".screen").forEach(page=>{
+page.style.display="none";
+});
+
+const page=document.getElementById(id);
+
+page.style.display="flex";
+
+if(id==="dashboard"){
+page.style.display="block";
+}
+
+}
+
+function openDashboard(){
+showPage("dashboard");
+}
+
+
+/* =========================================
+   APP CLICK SYSTEM
+========================================= */
+
+function openApp(index){
+
+selectedApp = index;
+
+if(hasAccess()){
+launchApp(index);
+}else{
+document.getElementById("userKey").value="";
+document.getElementById("message").innerText="";
+showPage("keyPage");
+}
+
+}
+
+function launchApp(index){
+
+const app=APPS[index];
+
+if(!app || !app.link || app.link==="#"){
+alert("Is App Ka Link Abhi Add Nahi Kiya Gaya Hai!");
+return;
+}
+
+window.location.href=app.link;
+
+}
+
+
+/* =========================================
+   KEY VERIFICATION
+========================================= */
+
+function verifyKey(){
+
+const entered=document.getElementById("userKey").value.trim();
+const message=document.getElementById("message");
+
+if(!entered){
+message.style.color="#ff7777";
+message.innerText="⚠️ Please Enter Your Daily Key";
+return;
+}
+
+if(entered===SETTINGS.dailyKey){
+
+localStorage.setItem(STORAGE_KEY,JSON.stringify({
+key:SETTINGS.dailyKey,
+expiry:Date.now()+ACCESS_TIME
+}));
+
+message.style.color="#00ffad";
+message.innerText="✅ Key Verified! All Apps Unlocked.";
+
+setTimeout(()=>{
+
+if(selectedApp!==null){
+launchApp(selectedApp);
+}else{
+showPage("dashboard");
+}
+
+},700);
+
+}else{
+
+message.style.color="#ff5555";
+message.innerText="❌ Invalid Key! Please Try Again.";
+
+}
+
+}
+
+
+/* =========================================
+   APPLY ADMIN SETTINGS
+========================================= */
+
+document.getElementById("welcomeLogo").src=SETTINGS.logo;
+document.getElementById("dashLogo").src=SETTINGS.logo;
+document.getElementById("keyLogo").src=SETTINGS.logo;
+
+document.getElementById("getKey").href=SETTINGS.getKey;
+document.getElementById("tutorialLink").href=SETTINGS.tutorial;
+document.getElementById("telegramLink").href=SETTINGS.telegram;
+document.getElementById("whatsappLink").href=SETTINGS.whatsapp;
+document.getElementById("youtubeLink").href=SETTINGS.youtube;
+
+
+/* =========================================
+   CREATE 20 APP BUTTONS
+========================================= */
+
+const grid=document.getElementById("appGrid");
+
+APPS.forEach((app,index)=>{
+
+const card=document.createElement("a");
+
+card.className="app-card";
+card.href="javascript:void(0)";
+
+card.innerHTML=`
+<img src="${app.logo}" alt="${app.name}">
+<h3>${app.name}</h3>
+<p>Click to Open ➜</p>
+<div class="lock-label" id="lock-${index}">🔒 Key Required</div>
+`;
+
+card.addEventListener("click",function(event){
+event.preventDefault();
+openApp(index);
+});
+
+grid.appendChild(card);
+
+});
+
+
+/* =========================================
+   UPDATE LOCK STATUS
+========================================= */
+
+function updateAppLocks(){
+
+const unlocked=hasAccess();
+
+APPS.forEach((app,index)=>{
+
+const label=document.getElementById("lock-"+index);
+
+if(label){
+label.innerText=unlocked?"✅ Unlocked":"🔒 Key Required";
+}
+
+});
+
+}
+
+setInterval(updateAppLocks,1000);
+
+
+/* =========================================
+   STARS ANIMATION
+========================================= */
+
+const stars=document.getElementById("stars");
+
+for(let i=0;i<120;i++){
+
+const star=document.createElement("div");
+
+star.className="star";
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+
+const size=Math.random()*3+1;
+
+star.style.width=size+"px";
+star.style.height=size+"px";
+star.style.animationDelay=Math.random()*3+"s";
+
+stars.appendChild(star);
+
+}
+
+for(let i=0;i<8;i++){
+
+const shooting=document.createElement("div");
+
+shooting.className="shooting";
+shooting.style.left=Math.random()*100+"%";
+shooting.style.top=Math.random()*80+"%";
+shooting.style.animationDelay=(i*1.7)+"s";
+
+stars.appendChild(shooting);
+
+}
+
+
+/* =========================================
+   START APP
+========================================= */
+
+showPage("welcome");
+updateAppLocks();
+
+</script>
+
+</body>
+</html>
